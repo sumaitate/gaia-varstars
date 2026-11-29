@@ -26,7 +26,8 @@ How accurately can interpretable features extracted from astronomical light curv
 
 ### Key Contributions
 
-- Gaia classification achieved 0.9737 macro-F1 and 97.38% accuracy using histogram gradient boosting.
+- Random Forest, the primary interpretable classification model, achieved 0.9678 macro-F1 and 96.80% accuracy under repeated HEALPix-grouped cross-validation.
+- Histogram Gradient Boosting achieved the highest performance among the full-feature comparison models, with 0.9737 macro-F1 and 97.38% accuracy.
 - Time-domain features provide substantially more classification information than brightness and color alone.
 - Classification remains effective despite inaccurate period recovery, with period-free Gaia models achieving up to 0.9376 macro-F1.
 - Cross-survey evaluation on 551 matched Gaia and ZTF sources demonstrates substantial performance deterioration under survey transfer.
@@ -52,6 +53,8 @@ The primary Gaia classification model uses 24 predictors, while the cross-survey
 Published Gaia periods are reserved for period validation and the diagnostic oracle experiment. They are excluded from the primary classification models.
 
 ### Evaluation
+
+Random Forest is designated as the primary interpretable classification model because it supports feature-level and feature-family interpretation through permutation importance. Histogram Gradient Boosting serves as the best-performing full-feature comparison model. Random Forest is retained for the locked test evaluation to maintain consistency with the primary classification and interpretability analyses.
 
 - 5×5 repeated cross-validation grouped by HEALPix sky cell to reduce spatial leakage.
 - Fixed HEALPix-grouped training (1,110), validation (419), and test (449) partitions, with source IDs stored in `splits/`.
@@ -93,12 +96,19 @@ Random Forest evaluated on 449 held-out sources.
 | Balanced Accuracy | 0.9795 | 0.9747–0.9926 |
 
 Results are stored in `models/locked_test/`.
+ The comparatively wide 95% confidence interval for macro-F1 (0.8089–0.9895) reflects the limited number of independent spatial groups and the unequal distribution of stellar classes across those groups. The locked test set contains 449 sources distributed across 13 HEALPix cells. Of the 118 Cepheids, 116 are concentrated in a single HEALPix cell.
 
-### ZTF Extension
+When this cell is omitted during spatial bootstrap resampling, Cepheid support can become extremely small. In the five lowest-performing bootstrap replicates, only one true Cepheid was represented, resulting in Cepheid precision between 0.1111 and 0.2000 despite perfect recall. Because macro-F1 incorporates both precision and recall while balanced accuracy measures mean class recall, macro-F1 is particularly sensitive to these changes in class representation.
 
-ZTF DR24 r-band photometry was obtained for sources from the existing Gaia cohort. Of 1,978 Gaia modeling sources, 599 were matched and 551 retained after quality filtering.
+The confidence intervals were independently reproduced from the saved test predictions using the original random seed and 1,500 accepted HEALPix-cell bootstrap replicates. An additional 124 replicates were rejected because at least one true stellar class was absent. All reproduced confidence intervals matched the original results.
 
-Both surveys use the same feature extraction implementation, 20 shared predictors, and five-fold spatial cross-validation repeated five times across 75 HEALPix regions.
+The reported interval is retained because it reflects uncertainty under the adopted spatial resampling procedure, conditional on all four classes being represented.
+
+### Cross-Survey Validation Using ZTF Photometry
+
+Cross-survey validation was conducted using independent ZTF DR24 r-band photometric observations of a spatially matched subset of the existing Gaia DR3 cohort. Of the 1,978 Gaia modeling sources, 599 were matched to ZTF objects and 551 satisfied the photometric quality and observation-count requirements.
+
+This evaluation assesses classification transfer between observational surveys for matched astronomical sources. ZTF provides independent photometric measurements, while the stellar population and reference classifications originate from Gaia DR3.
 
 | Class | Matched | Eligible |
 |---|---:|---:|
