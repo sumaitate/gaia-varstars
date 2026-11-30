@@ -13,9 +13,7 @@ Supervised machine learning classification of 4 variable-star classes using astr
 
 ## Overview
 
-Variable stars exhibit periodic or irregular changes in brightness due to different physical mechanisms. RR Lyrae and Cepheids are important for astronomical distance measurements, while eclipsing binaries and long-period variables support studies of stellar properties and evolution.
-
-Large astronomical surveys require automated classification methods. Sparse observations, irregular sampling, and overlapping light-curve characteristics complicate period estimation and classification. Differences between observational surveys further limit the generalizability of trained classifiers.
+Variable stars exhibit changes in brightness that provide information about stellar properties, evolution, and astronomical distances. Irregular observations and overlapping photometric characteristics complicate their automated classification. This research classifies RR Lyrae, Cepheids, eclipsing binaries, and long-period variables using Gaia DR3 photometry, evaluating the contribution of light-curve features, the importance of period recovery, and classification generalizability across Gaia and ZTF.
 
 ### Research Question
 
