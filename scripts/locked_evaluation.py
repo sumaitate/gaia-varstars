@@ -204,7 +204,6 @@ paths = {
     for name in names
 }
 
-# Create permanent 60/20/20 grouped partitions.
 if args.action == "split":
 
     if any(path.exists() for path in paths.values()):
@@ -239,7 +238,6 @@ if args.action == "split":
     print("SPLITS LOCKED")
     sys.exit(0)
 
-# Load the permanent partitions.
 data = stars.set_index("source_id")
 
 parts = {
@@ -251,7 +249,6 @@ train = parts["train"]
 validation = parts["validation"]
 test = parts["test"]
 
-# Verify source and spatial independence.
 combined = pd.concat(list(parts.values()))
 
 assert combined.index.is_unique
@@ -277,7 +274,6 @@ def metrics(truth, predicted):
         ),
     }
 
-# Evaluate baselines and ablations on validation data only.
 rows = []
 
 for name in ["Dummy", "LR", "RF", "HGB"]:
@@ -306,19 +302,26 @@ pd.DataFrame(rows).to_csv(
     RESULT_ROOT / "validation_metrics.csv", index=False
 )
 
-# Refit the predetermined primary Random Forest.
 development = pd.concat([train, validation])
 
 model = make_model(PRIMARY, "full")
 model.fit(development[BASE_FEATURES], development["class_name"])
 
-# Final locked test evaluation.
+# the final locked test
 truth = test["class_name"].to_numpy()
 predicted = model.predict(test[BASE_FEATURES])
 
 point = metrics(truth, predicted)
 
-# HEALPix-grouped bootstrap: 1,500 replicates.
+# HEALPix-grouped bootstrap: 1,500 accepted replicates.
+# Replicates must contain all four reference classes.
+# The locked test set occupies 13 HEALPix cells, with cell 2966
+# containing 116 of 118 Cepheids and 152 of 156 long-period variables.
+# Resampling this spatially concentrated population can produce
+# severe class imbalance, increasing variability in class precision
+# and macro-F1 relative to balanced accuracy, which measures recall.
+# Confidence intervals are conditional on all classes being present.
+
 sky = test["sky_cell"].to_numpy()
 groups = [
     np.flatnonzero(sky == cell)
