@@ -1,6 +1,5 @@
 # Machine Learning Classification of Variable Stars Using Gaia DR3 and ZTF Time-Series Photometry
-
-Machine learning classification of 4 variable-star classes using astronomical time-series photometry, investigating feature importance, period recovery, and cross-survey generalization.
+Supervised machine learning classification of 4 variable-star classes using astronomical time-series photometry, investigating feature importance, period recovery, and cross-survey generalization.
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)
@@ -13,8 +12,6 @@ Machine learning classification of 4 variable-star classes using astronomical ti
 ---
 
 ## Overview
-
-### Problem Statement
 
 Variable stars exhibit periodic or irregular changes in brightness due to different physical mechanisms. RR Lyrae and Cepheids are important for astronomical distance measurements, while eclipsing binaries and long-period variables support studies of stellar properties and evolution.
 
@@ -265,13 +262,3 @@ Live archive retrieval is separate from frozen-data reproduction and may return 
 │   └── ztf/
 └── reports/figures/
 ```
-
----
-
-## Acknowledgments
-
-This is an undergraduate research project at the Borough of Manhattan Community College (BMCC), conducted under the supervision of Professor Iqram Hussain in the BFF research program.
-
-Data: Gaia Collaboration, *Gaia Data Release 3*, Astronomy & Astrophysics 674 (2023). This work uses data from the European Space Agency (ESA) mission Gaia. This research also uses Zwicky Transient Facility (ZTF) Data Release 24 photometry accessed through the NASA/IPAC Infrared Science Archive (IRSA).
-
-**Author:** Sumaitat Ebshar
