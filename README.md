@@ -21,39 +21,35 @@ How accurately can interpretable features extracted from astronomical light curv
 
 ### Key Contributions
 
-- Random Forest, the primary interpretable classification model, achieved 0.9678 macro-F1 and 96.80% accuracy under repeated HEALPix-grouped cross-validation.
-- Histogram Gradient Boosting achieved the highest performance among the full-feature comparison models, with 0.9737 macro-F1 and 97.38% accuracy.
-- Time-domain features provide substantially more classification information than brightness and color alone.
-- Classification remains effective despite inaccurate period recovery, with period-free Gaia models achieving up to 0.9376 macro-F1.
-- Cross-survey evaluation on 551 matched Gaia and ZTF sources demonstrates substantial performance deterioration under survey transfer.
-- Period-derived features improve cross-survey macro-F1 by 18.38–24.05 percentage points.
-
-  
-![Ablation results](reports/figures/gaia_classification/ablation.png)
+- Achieved 97.38% accuracy and 0.974 macro-F1 using Histogram Gradient Boosting on Gaia observations.
+- Demonstrated that classification remains effective without period-derived features, achieving up to 0.94 macro-F1.
+- Quantified cross-survey performance deterioration and demonstrated that period-derived features improve Gaia-to-ZTF classification by 18.38–24.05 macro-F1 percentage points.
 
 ---
 
-## Technical Approach
+## Methodology
 
-### Data
+### Data Acquisition and Processing
 
-2,000 stars (500 per class) queried from Gaia DR3 class-specific tables via ADQL. About 90,000 epoch measurements were downloaded and filtered to 85,243. Every excluded star is accounted for (22 RR Lyrae had fewer than 20 epochs, leaving 1,978 for modeling).
+Gaia DR3 epoch photometry was pulled using ADQL and Astroquery for 2,000 sources, with 500 representatives per class. Quality filtering kept 85,243 photometric observations, and a minimum requirement of 20 observations per source reduced the modeling population to 1,978 stars.
 
-### Features
+Independent ZTF DR24 r-band photometry was then retrieved through the NASA/IPAC Infrared Science Archive. Positional cross-matching in one arcsecond identified 599 corresponding sources, of which 551 remained eligible after quality filtering.
 
-43 candidate predictors were extracted per star, including magnitude statistics, Lomb–Scargle period and power, Fourier amplitude ratios, structure functions, timescale features, and BP–RP color.
+### Exploratory Data Analysis
 
-The primary Gaia classification model uses 24 predictors, while the cross-survey experiments use 20 shared predictors.
+In the exploratory stage, the brightness distributions, photometric uncertainty, missing values, observational cadence, and spatial coverage was examined. Overlapping brightness and color distributions motivated the extraction of features describing temporal variability. Spatial differences in observational coverage informed the use of geographically grouped model evaluation.
 
-Published Gaia periods are reserved for period validation and the diagnostic oracle experiment. They are excluded from the primary classification models.
+### Feature Engineering
 
-### Evaluation
+Based on the results from the previous stage, 43 candidate predictors were extracted from individual light curves. Descriptive statistics characterize brightness distributions, Lomb–Scargle periodograms estimate periodicity, and Fourier decomposition quantifies light-curve morphology. Structure functions and temporal statistics measure variability independently of the estimated period.
 
-Random Forest is designated as the primary interpretable classification model because it supports feature-level and feature-family interpretation through permutation importance. Histogram Gradient Boosting serves as the best-performing full-feature comparison model. Random Forest is retained for the locked test evaluation to maintain consistency with the primary classification and interpretability analyses.
+The primary Gaia models use 24 predictors, while cross-survey experiments use 20 shared predictors calculated through the same feature-extraction implementation.
 
-- 5×5 repeated cross-validation grouped by HEALPix sky cell to reduce spatial leakage.
-- Fixed HEALPix-grouped training (1,110), validation (419), and test (449) partitions, with source IDs stored in `splits/`.
-- Fixed hyperparameters and 95% confidence intervals estimated using 1,500 sky-cell bootstrap replicates.
+### Period Validation
+
+The estimated periods were compared against published Gaia reference periods using a baseline-dependent phase-drift criterion. Validation differentiates the exact, half-period, and double-period agreement to account for harmonic ambiguity. Published periods are excluded from primary classification models and used mainly for validation and diagnostic oracle experiments.
+
+
   
 ---
 
