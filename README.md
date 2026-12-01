@@ -18,10 +18,10 @@ Light curves folded by their variability periods, showing differences in brightn
 
 ## Key Findings
 
-- **Gaia classification:** Histogram Gradient Boosting achieved 97.38% accuracy compared with a 24.27% random baseline, using spatial cross-validation to separate training and evaluation by sky region.
-- **Cross-survey performance:** On 551 matched stars, macro-F1 decreased from approximately 0.93 to 0.68–0.70 when Gaia-trained models were evaluated on ZTF observations.
-- **Period estimation:** Removing period-derived features reduced cross-survey macro-F1 to 0.46–0.50, despite strong classification performance without these features within Gaia.
-- **Feature selection:** Removing five potentially observation-sensitive features improved Random Forest cross-survey macro-F1 from 0.6807 to 0.7553, although its within-Gaia performance decreased.
+- **Gaia Classification:** Histogram Gradient Boosting achieved 97.38% accuracy compared with a 24.27% random baseline, using spatial cross-validation to separate training and evaluation by sky region.
+- **Cross-Survey Performance:** On 551 matched stars, macro-F1 decreased from approximately 0.93 to 0.68–0.70 when Gaia-trained models were evaluated on ZTF observations.
+- **Period Estimation:** Removing period-derived features reduced cross-survey macro-F1 to 0.46–0.50 on the 551-star matched sample.
+- **Feature Selection:** Removing five potentially observation-sensitive features improved Random Forest cross-survey macro-F1 from 0.6807 to 0.7553, although its within-Gaia performance decreased.
 
 *Macro-F1 measures classification performance by balancing incorrect and missed predictions while giving each class equal weight. A score of 1 represents perfect classification.*
 
@@ -116,6 +116,8 @@ Gaia showed higher period agreement across all four stellar classes under the ad
 [Period recovery by class](reports/figures/ztf/period_recovery.png)
 
 ## Limitations
+
+This is an undergraduate research project on class-balanced, catalog-labeled samples. The findings apply to these samples and conditions, not to all variable stars or surveys.
 
 - **Reference Labels:** Classifications come from Gaia's class-specific variability processing, which uses Gaia photometry. Within-Gaia results therefore partly measure agreement with Gaia's existing analysis rather than independently confirmed stellar classifications.
 - **Sample Selection:** The class-balanced Gaia sample does not represent natural variable star class frequencies. The ZTF-matched sample covers 27.9% of the Gaia modeling population and provides independent photometry, not independent labels.
