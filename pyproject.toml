@@ -1,16 +1,17 @@
 [build-system]
 requires = ["flit_core >=3.2,<4"]
 build-backend = "flit_core.buildapi"
+
 [project]
 name = "gaia-varstars"
 version = "1.0.0"
-description = "Machine learning classification of variable stars using Gaia DR3 and ZTF photometry, investigating period recovery, feature importance, and cross-survey generalization."
+description = "Variable-star classification and cross-survey generalization using Gaia DR3 and ZTF DR24 photometry."
 authors = [
-  { name = "Sumaitat Ebshar" },
+    { name = "Sumaitat Ebshar" },
 ]
-classifiers = [
-    "Programming Language :: Python :: 3",
-]
+
+requires-python = "~=3.12.0"
+
 dependencies = [
     "astropy>=8.0.1",
     "astropy-healpix>=2.0.1",
@@ -18,41 +19,37 @@ dependencies = [
     "ipython",
     "joblib>=1.6.0",
     "jupyterlab",
-    "loguru",
     "matplotlib",
     "notebook",
     "numpy",
     "pandas",
-    "pip",
-    "pyarrow>=25.0.1",
-    "pytest",
-    "python-dotenv",
-    "ruff",
+    "requests",
     "scikit-learn",
     "scipy>=1.18.1",
     "seaborn>=0.13.2",
-    "tqdm",
-    "typer",
 ]
-requires-python = "~=3.12.0"
-
-
-[tool.ruff]
-line-length = 99
-src = ["gaia_variable_stars"]
-include = ["pyproject.toml", "gaia_variable_stars/**/*.py"]
-
-[tool.ruff.lint]
-extend-select = ["I"]  # Add import sorting
-
-[tool.ruff.lint.isort]
-known-first-party = ["gaia_variable_stars"]
-force-sort-within-sections = true
 
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
+    "ruff",
 ]
 
 [tool.flit.module]
 name = "gaia_variable_stars"
+
+[tool.ruff]
+line-length = 99
+src = ["gaia_variable_stars"]
+include = [
+    "pyproject.toml",
+    "gaia_variable_stars/**/*.py",
+    "tests/**/*.py",
+]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gaia_variable_stars"]
+force-sort-within-sections = true
