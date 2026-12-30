@@ -2,9 +2,9 @@ model,class_name,period_status,feature_set,n_stars,recall,ci_lo,ci_hi,small_cell
 RF,RR Lyrae,exact,full,392,0.9459183673469388,0.9214055057222394,0.9745324027498323,False
 RF,RR Lyrae,exact,oracle,392,0.9836734693877551,0.9703291089497986,0.9974189648847834,False
 RF,RR Lyrae,exact,period_free,392,0.90765306122449,0.8701667845494911,0.948266339214114,False
-RF,RR Lyrae,half,full,1,1.0,1.0,1.0,True
-RF,RR Lyrae,half,oracle,1,0.6,0.6,0.6,True
-RF,RR Lyrae,half,period_free,1,1.0,1.0,1.0,True
+RF,RR Lyrae,half,full,1,1.0,,,True
+RF,RR Lyrae,half,oracle,1,0.6,,,True
+RF,RR Lyrae,half,period_free,1,1.0,,,True
 RF,RR Lyrae,mismatch,full,85,0.9764705882352941,0.937866512345679,1.0,False
 RF,RR Lyrae,mismatch,oracle,85,0.9788235294117648,0.9467340425531914,1.0,False
 RF,RR Lyrae,mismatch,period_free,85,0.9764705882352941,0.9316547322540473,1.0,False
@@ -37,9 +37,9 @@ RF,Long-Period Variable,ineligible,period_free,99,0.9696969696969697,0.941357906
 HGB,RR Lyrae,exact,full,392,0.9607142857142857,0.9400763052208836,0.9843327086285444,False
 HGB,RR Lyrae,exact,oracle,392,0.9836734693877551,0.9684468924248606,0.9984763300728529,False
 HGB,RR Lyrae,exact,period_free,392,0.911734693877551,0.8817656307089317,0.9433101960784314,False
-HGB,RR Lyrae,half,full,1,1.0,1.0,1.0,True
-HGB,RR Lyrae,half,oracle,1,0.6,0.6,0.6,True
-HGB,RR Lyrae,half,period_free,1,1.0,1.0,1.0,True
+HGB,RR Lyrae,half,full,1,1.0,,,True
+HGB,RR Lyrae,half,oracle,1,0.6,,,True
+HGB,RR Lyrae,half,period_free,1,1.0,,,True
 HGB,RR Lyrae,mismatch,full,85,0.9647058823529412,0.9240694993412385,1.0,False
 HGB,RR Lyrae,mismatch,oracle,85,0.9670588235294117,0.9306570512820512,0.99371875,False
 HGB,RR Lyrae,mismatch,period_free,85,0.9647058823529412,0.9217634207240949,1.0,False
